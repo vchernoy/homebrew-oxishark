@@ -13,4 +13,6 @@ oxishark --version
 and attached to each GitHub release as `oxishark.rb`. It is copied here unchanged; do not edit it
 by hand. See [releasing](https://github.com/vchernoy/oxishark/blob/main/docs/releasing.md).
 
-The formula currently points at the pre-release `v0.0.1-rc.1`, for testing.
+The formula currently points at the pre-release `v0.0.1-rc.1`, for testing. It was filled from
+the template of vchernoy/oxishark#610 (which states the version on Linux, where Homebrew misreads
+it from the archive name) rather than copied from the rc.1 release asset.

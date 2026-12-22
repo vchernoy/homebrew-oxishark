@@ -25,10 +25,16 @@ class Oxishark < Formula
   on_linux do
     on_arm do
       url "https://github.com/vchernoy/oxishark/releases/download/v0.0.1-rc.1/oxishark-aarch64-unknown-linux-musl.tar.gz"
+      # Homebrew misreads the version from this file name ("64-unknown-linux-musl"); macOS
+      # names are read correctly, and brew audit rejects a redundant version there.
+      version "0.0.1-rc.1"
       sha256 "08dc21e0d9486ae27ca0dd847bc79e2c237941abcbcd578784d5987c328aef30"
     end
     on_intel do
       url "https://github.com/vchernoy/oxishark/releases/download/v0.0.1-rc.1/oxishark-x86_64-unknown-linux-musl.tar.gz"
+      # Homebrew misreads the version from this file name ("64-unknown-linux-musl"); macOS
+      # names are read correctly, and brew audit rejects a redundant version there.
+      version "0.0.1-rc.1"
       sha256 "ce17475b6bc07b62cde75307b9e43ed933e6b2e50bf383a730b5cb2e061f04be"
     end
   end
