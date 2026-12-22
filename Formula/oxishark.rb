@@ -6,6 +6,10 @@
 # attaches the result to the GitHub Release as oxishark.rb. Publishing copies that file unchanged
 # to Formula/oxishark.rb in https://github.com/vchernoy/homebrew-oxishark. Do not edit the
 # published copy by hand.
+#
+# Lines marked PRERELEASE-ONLY are kept only for a pre-release: Homebrew reads a pre-release
+# version from a Linux archive URL as "64-unknown-linux-musl", but reads vX.Y.Z correctly, and
+# brew audit rejects a version line it can read from the URL. fill_formula.py removes the marker.
 class Oxishark < Formula
   desc "Packet analyzer in safe Rust whose dissected fields are checked against tshark"
   homepage "https://oxishark.org/"
@@ -13,29 +17,25 @@ class Oxishark < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/vchernoy/oxishark/releases/download/v0.0.1-rc.1/oxishark-aarch64-apple-darwin.tar.gz"
-      sha256 "a935c43a9aa9d25b5f0d6e5935777ff4887e04d86800218152ae5ec4a33794e7"
+      url "https://github.com/vchernoy/oxishark/releases/download/v0.0.1-rc.2/oxishark-aarch64-apple-darwin.tar.gz"
+      sha256 "0f8141e1d539a5abb18a6b22c35a317133dba6a88e59bced19a242ab54f73770"
     end
     on_intel do
-      url "https://github.com/vchernoy/oxishark/releases/download/v0.0.1-rc.1/oxishark-x86_64-apple-darwin.tar.gz"
-      sha256 "5274c5cf720b94f24a016ede2404b10d56acd0ff3b0cfdcb0240c05c7edec1bb"
+      url "https://github.com/vchernoy/oxishark/releases/download/v0.0.1-rc.2/oxishark-x86_64-apple-darwin.tar.gz"
+      sha256 "4d4cf2362ed0fe7c2e92310abcd96ddb8d75c30e51c1890a46eb9803091b7073"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/vchernoy/oxishark/releases/download/v0.0.1-rc.1/oxishark-aarch64-unknown-linux-musl.tar.gz"
-      # Homebrew misreads the version from this file name ("64-unknown-linux-musl"); macOS
-      # names are read correctly, and brew audit rejects a redundant version there.
-      version "0.0.1-rc.1"
-      sha256 "08dc21e0d9486ae27ca0dd847bc79e2c237941abcbcd578784d5987c328aef30"
+      url "https://github.com/vchernoy/oxishark/releases/download/v0.0.1-rc.2/oxishark-aarch64-unknown-linux-musl.tar.gz"
+      version "0.0.1-rc.2"
+      sha256 "2a672a3753458cf77bc298ae74482cb74616178722245fe644583be23d92b097"
     end
     on_intel do
-      url "https://github.com/vchernoy/oxishark/releases/download/v0.0.1-rc.1/oxishark-x86_64-unknown-linux-musl.tar.gz"
-      # Homebrew misreads the version from this file name ("64-unknown-linux-musl"); macOS
-      # names are read correctly, and brew audit rejects a redundant version there.
-      version "0.0.1-rc.1"
-      sha256 "ce17475b6bc07b62cde75307b9e43ed933e6b2e50bf383a730b5cb2e061f04be"
+      url "https://github.com/vchernoy/oxishark/releases/download/v0.0.1-rc.2/oxishark-x86_64-unknown-linux-musl.tar.gz"
+      version "0.0.1-rc.2"
+      sha256 "3d3caa099f38198bae7d73e943280b920db0e18836f6e9053f27b9ba1a353b70"
     end
   end
 
