@@ -1,0 +1,43 @@
+name: Test formula
+
+# Installs the formula from this tap and runs its test on macOS and Linux.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    name: brew install (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, ubuntu-24.04]
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+      HOMEBREW_NO_INSTALL_CLEANUP: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Use this checkout as the tap
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then
+            eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+            echo "$(brew --prefix)/bin" >> "$GITHUB_PATH"
+          fi
+          tap="$(brew --repository)/Library/Taps/vchernoy/homebrew-oxishark"
+          mkdir -p "$(dirname "$tap")"
+          rm -rf "$tap"
+          ln -s "$GITHUB_WORKSPACE" "$tap"
+          brew trust vchernoy/oxishark || true
+      - run: brew audit --strict --formula vchernoy/oxishark/oxishark
+      - run: brew install --formula vchernoy/oxishark/oxishark
+      - run: brew test vchernoy/oxishark/oxishark
+      - run: oxishark --version
