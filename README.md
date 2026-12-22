@@ -12,5 +12,3 @@ oxishark --version
 [`packaging/homebrew/oxishark.rb.tmpl`](https://github.com/vchernoy/oxishark/blob/main/packaging/homebrew/oxishark.rb.tmpl)
 and attached to each GitHub release as `oxishark.rb`. It is copied here unchanged; do not edit it
 by hand. See [releasing](https://github.com/vchernoy/oxishark/blob/main/docs/releasing.md).
-
-The formula currently points at the pre-release `v0.0.1-rc.2`, for testing.
