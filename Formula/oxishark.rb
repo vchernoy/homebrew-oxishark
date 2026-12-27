@@ -17,23 +17,23 @@ class Oxishark < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/vchernoy/oxishark/releases/download/v0.1.0/oxishark-aarch64-apple-darwin.tar.gz"
-      sha256 "dd31c78ba377e46225de08f3b71e368c437f953c1144221b4bb8d3f64a16f7b3"
+      url "https://github.com/vchernoy/oxishark/releases/download/v0.2.0/oxishark-aarch64-apple-darwin.tar.gz"
+      sha256 "e1bc172d17b610118f89f8144f9e140433d294794a8fce4a6eaa641a27ee3c95"
     end
     on_intel do
-      url "https://github.com/vchernoy/oxishark/releases/download/v0.1.0/oxishark-x86_64-apple-darwin.tar.gz"
-      sha256 "a45aa19d95ce127476355f50ca102bfd217951637e1911aa4cae91e35ecc5bcf"
+      url "https://github.com/vchernoy/oxishark/releases/download/v0.2.0/oxishark-x86_64-apple-darwin.tar.gz"
+      sha256 "bd2ea786f35dcdcfcdc4cf6487d9ebb49b5ded05ab8fcc661293b804dba49c2e"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/vchernoy/oxishark/releases/download/v0.1.0/oxishark-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "d748fc9041a014a2af5635f5fe6da64f1ba5885eab9a92465f0848870cdb15d0"
+      url "https://github.com/vchernoy/oxishark/releases/download/v0.2.0/oxishark-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "6b0c23e915ddf8e9e26a78411880f63cff231116441f13e62b83f38bbbf77aa6"
     end
     on_intel do
-      url "https://github.com/vchernoy/oxishark/releases/download/v0.1.0/oxishark-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "7f51060e262bba5bc0cde35e0baea5e91b43727080cccb2c7029ca0e0bc1ebe0"
+      url "https://github.com/vchernoy/oxishark/releases/download/v0.2.0/oxishark-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "8f70a261fafd552b94a174c741ee122986062163ec06c060d5863f45fb8ad603"
     end
   end
 
