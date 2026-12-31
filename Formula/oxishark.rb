@@ -1,4 +1,4 @@
-# Homebrew formula for the oxishark and oxiwatch command-line programs.
+# Homebrew formula for the oxishark, oxiwatch and oxishark-mcp command-line programs.
 #
 # This file is a template. The release workflow (.github/workflows/release.yml) replaces the
 # {{...}} placeholders with the release version (the tag without its v) and the SHA-256 of each
@@ -17,33 +17,33 @@ class Oxishark < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/vchernoy/oxishark/releases/download/v0.2.0/oxishark-aarch64-apple-darwin.tar.gz"
-      sha256 "e1bc172d17b610118f89f8144f9e140433d294794a8fce4a6eaa641a27ee3c95"
+      url "https://github.com/vchernoy/oxishark/releases/download/v0.3.0/oxishark-aarch64-apple-darwin.tar.gz"
+      sha256 "396f95c87cc7b928476c6ecc2e25de6afd071ba0d824590a56f20f3472c01094"
     end
     on_intel do
-      url "https://github.com/vchernoy/oxishark/releases/download/v0.2.0/oxishark-x86_64-apple-darwin.tar.gz"
-      sha256 "bd2ea786f35dcdcfcdc4cf6487d9ebb49b5ded05ab8fcc661293b804dba49c2e"
+      url "https://github.com/vchernoy/oxishark/releases/download/v0.3.0/oxishark-x86_64-apple-darwin.tar.gz"
+      sha256 "932f63e39fd7c98ae5820febef94124da048afc6be8b3d548c1adacd8c49a512"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/vchernoy/oxishark/releases/download/v0.2.0/oxishark-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "6b0c23e915ddf8e9e26a78411880f63cff231116441f13e62b83f38bbbf77aa6"
+      url "https://github.com/vchernoy/oxishark/releases/download/v0.3.0/oxishark-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "a88b14e4ef8220d3e54e9daab0efce00a40bac613b2245813338a7ef3f97b2e2"
     end
     on_intel do
-      url "https://github.com/vchernoy/oxishark/releases/download/v0.2.0/oxishark-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "8f70a261fafd552b94a174c741ee122986062163ec06c060d5863f45fb8ad603"
+      url "https://github.com/vchernoy/oxishark/releases/download/v0.3.0/oxishark-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "a2e2a7f091c8ac4a63016f6a87eaaf7d350a84f02f4a96e1abd62ab25f7ddf53"
     end
   end
 
   def install
-    bin.install "oxishark", "oxiwatch"
+    bin.install "oxishark", "oxiwatch", "oxishark-mcp"
   end
 
   test do
     # A pre-release (0.1.0-rc.1) reports the plain crate version; the commit follows it.
-    %w[oxishark oxiwatch].each do |program|
+    %w[oxishark oxiwatch oxishark-mcp].each do |program|
       output = shell_output("#{bin}/#{program} --version")
       assert_match "#{program} #{version.major_minor_patch} (", output
     end
